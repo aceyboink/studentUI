@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShelfSnap - Return</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="student-return.css" />
+</head>
+<body>
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-book-open"></i>
+        </div>
+        <div class="brand-text">
+          <h1>ShelfSnap</h1>
+          <p>Library Access in a Snap</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="student-dashboard.html" class="nav-item">
+          <i class="fa-solid fa-table-columns"></i>
+          <span>DASHBOARD</span>
+        </a>
+
+        <a href="student-catalog.html" class="nav-item">
+          <i class="fa-solid fa-book"></i>
+          <span>CATALOG</span>
+        </a>
+
+        <a href="student-borrow-materials.html" class="nav-item">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>BORROW MATERIALS</span>
+        </a>
+
+        <a href="student-my-borrowed.html" class="nav-item">
+          <i class="fa-solid fa-folder-open"></i>
+          <span>MY BORROWED</span>
+        </a>
+
+        <a href="student-return.html" class="nav-item active">
+          <i class="fa-solid fa-rotate-left"></i>
+          <span>RETURN</span>
+        </a>
+
+        <a href="student-borrow-history.html" class="nav-item">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>BORROW HISTORY</span>
+        </a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="search-wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search borrowed books, authors, or category..."
+          />
+        </div>
+
+        <div class="top-icons">
+          <button class="icon-btn" id="notifBtn" type="button" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+          </button>
+
+          <div class="profile-anchor">
+            <button class="icon-btn profile-btn" id="profileBtn" type="button" aria-label="Open profile">
+              <span class="profile-thumb">
+                <i class="fa-solid fa-user"></i>
+              </span>
+            </button>
+
+            <div class="profile-popup hidden" id="profilePopup">
+              <div class="profile-card-mini">
+                <h4></h4>
+                <p></p>
+
+                <div class="profile-popup-actions-mini">
+                  <button id="viewProfileBtn" type="button">View Profile</button>
+                  <button id="logoutBtn" class="logout" type="button">Log Out</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="content-area">
+        <section class="hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">Return Center</p>
+            <h2>Manage Returns</h2>
+            <p class="hero-description">
+              Review your borrowed materials, select the titles you want to return,
+              and monitor which items are on time or already overdue.
+            </p>
+          </div>
+
+          <div class="hero-badge">
+            <span>Borrowed Items Ready for Return</span>
+          </div>
+        </section>
+
+        <section class="return-layout">
+          <div class="list-section">
+            <div class="section-header">
+              <div>
+                <p class="section-label">Current Borrowed Items</p>
+                <h2>Return List</h2>
+              </div>
+            </div>
+
+            <div class="return-list" id="returnList"></div>
+          </div>
+
+          <aside class="actions-panel">
+            <div class="section-header">
+              <div>
+                <p class="section-label">Return Actions</p>
+                <h2>Summary</h2>
+              </div>
+            </div>
+
+            <div class="actions-card">
+              <div class="summary-item">
+                <span>Books Selected</span>
+                <strong id="selectedCount">0</strong>
+              </div>
+
+              <button class="return-btn" id="returnSelectedBtn" type="button" disabled>
+                Return Selected
+              </button>
+
+              <p class="action-note" id="actionNote">
+                Select one or more books to return.
+              </p>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal hidden" id="successModal">
+    <div class="return-success-modal">
+      <button class="return-success-close" id="closeSuccessModal" type="button" aria-label="Close modal">
+        &times;
+      </button>
+
+      <div class="return-success-topbar"></div>
+
+      <div class="return-success-icon-wrap">
+        <div class="return-success-icon">
+          <i class="fa-solid fa-paper-plane"></i>
+        </div>
+      </div>
+
+      <h3 id="modalTitleText">Return Submitted Successfully!</h3>
+
+      <p class="return-success-text" id="modalMessage">
+        Your selected materials have been successfully returned.
+      </p>
+
+      <p class="return-success-status">
+        <strong>Return Status:</strong> Completed
+      </p>
+
+      <p class="return-success-note">
+        Your returned materials have been removed from the active borrowed list.
+      </p>
+
+      <div class="return-success-actions">
+        <a href="student-dashboard.html" class="return-success-btn primary">
+          BACK TO DASHBOARD
+        </a>
+
+        <a href="student-my-borrowed.html" class="return-success-btn secondary">
+          VIEW MY BORROWED
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="profile-modal-overlay hidden" id="profileModalOverlay">
+    <div class="profile-modal">
+      <button class="profile-modal-close" id="closeProfileModal" type="button">&times;</button>
+
+      <div class="profile-modal-header">
+        <div>
+          <p class="section-label">Student Profile</p>
+          <h2>Manage your personal information</h2>
+          <p class="profile-modal-subtext">
+            Review and update your details without leaving the dashboard.
+          </p>
+        </div>
+
+        <div class="profile-mini-stats">
+          <div class="profile-mini-card">
+            <span>Profile Status</span>
+            <strong>Active</strong>
+          </div>
+          <div class="profile-mini-card">
+            <span>User Type</span>
+            <strong>Student</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-shell">
+        <div class="profile-tabs">
+          <button class="tab-btn active" data-tab="personal" type="button">Personal Information</button>
+          <button class="tab-btn" data-tab="account" type="button">Account Settings</button>
+        </div>
+
+        <div class="tab-panel active" id="personalTab">
+          <div class="profile-card">
+            <div class="profile-cover"></div>
+
+            <div class="profile-head">
+              <div class="profile-avatar">
+                <span class="avatar-inner">
+                  <i class="fa-solid fa-user"></i>
+                </span>
+              </div>
+
+              <div class="profile-identity">
+                <h3 id="profileFullName">Dela Cruz, Aicel</h3>
+                <p id="profileEmailText">aicel.dc@example.edu</p>
+                <span class="profile-badge">Student Account</span>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <div class="section-heading">
+                <p class="section-label">Main Details</p>
+                <h3>Personal Information</h3>
+              </div>
+
+              <div class="form-grid">
+                <div class="input-group">
+                  <label for="firstName">First Name</label>
+                  <input id="firstName" type="text" />
+                </div>
+
+                <div class="input-group">
+                  <label for="surname">Surname</label>
+                  <input id="surname" type="text" />
+                </div>
+
+                <div class="input-group">
+                  <label for="middleName">Middle Name</label>
+                  <input id="middleName" type="text" />
+                </div>
+
+                <div class="input-group">
+                  <label for="userType">User Type</label>
+                  <input id="userType" type="text" value="Student" disabled />
+                </div>
+
+                <div class="input-group full">
+                  <label for="email">Email Address</label>
+                  <input id="email" type="email" />
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button type="button" class="btn btn-secondary" id="cancelProfileBtn">Cancel</button>
+              <button type="button" class="btn btn-primary" id="saveProfileBtn">Save Changes</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="accountTab">
+          <div class="profile-card">
+            <div class="settings-grid">
+              <div class="settings-box">
+                <p class="section-label">Security</p>
+                <h3>Password</h3>
+                <p class="settings-text">
+                  Keep your account secure by updating your password regularly.
+                </p>
+                <button type="button" class="btn btn-primary small">Change Password</button>
+              </div>
+
+              <div class="settings-box">
+                <p class="section-label">Preferences</p>
+                <h3>Notifications</h3>
+                <p class="settings-text">
+                  Manage alerts related to borrowed books, due dates, and profile activity.
+                </p>
+                <button type="button" class="btn btn-secondary small">Manage Alerts</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="global.js"></script>
+  <script src="student-return.js"></script>
+</body>
+</html>

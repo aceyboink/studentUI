@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShelfSnap</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- FLOATING PROFILE ACCESS -->
+  <div class="global-profile-entry">
+    <button class="icon-btn profile-btn" id="profileBtn" type="button" aria-label="Open profile">
+      <span class="profile-thumb">
+        <i class="fa-solid fa-user"></i>
+      </span>
+    </button>
+
+    <div class="profile-popup hidden" id="profilePopup">
+      <div class="profile-card-mini">
+        <h4>Dela Cruz, Aicel</h4>
+        <p>aicel.dc@example.edu</p>
+
+        <div class="profile-popup-actions-mini">
+          <button id="viewProfileBtn" type="button">View Profile</button>
+          <button id="logoutBtn" class="logout" type="button">Log Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LANDING PAGE -->
+  <section class="page active" id="landingPage">
+    <div class="overlay"></div>
+
+    <div class="landing-shell">
+      <div class="brand-badge">SS</div>
+
+      <h1 class="brand-title">ShelfSnap</h1>
+      <p class="brand-subtitle">library access in a snap</p>
+
+      <div class="landing-actions">
+        <button type="button" class="primary-btn" onclick="showPage('loginPage')">Log In</button>
+        <button type="button" class="secondary-btn" onclick="showPage('signupPage')">Sign Up</button>
+      </div>
+
+      <a href="#" class="guest-link">Browse as Guest</a>
+    </div>
+  </section>
+
+  <!-- LOGIN PAGE -->
+  <section class="page" id="loginPage">
+    <div class="overlay"></div>
+
+    <div class="auth-page">
+      <a href="#" class="back-link" onclick="showPage('landingPage'); return false;">&#8592;</a>
+
+      <div class="auth-brand">
+        <span class="auth-brand-label">Library Management Portal</span>
+        <h1>ShelfSnap</h1>
+        <p>Sign in to continue to your account</p>
+      </div>
+
+      <div class="auth-card login-card">
+        <div class="card-header">
+          <h2>Welcome Back</h2>
+          <p>Access your library dashboard securely.</p>
+        </div>
+
+        <form class="auth-form" onsubmit="checkLogin(event)">
+          <div class="input-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter your email" required />
+          </div>
+
+          <div class="input-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+
+          <div id="loginError" class="error-message">Invalid email or password.</div>
+
+          <div class="form-row">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="rememberMe" />
+              <span>Remember me</span>
+            </label>
+
+            <a href="#" class="text-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="submit-btn">Log In</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP PAGE -->
+  <section class="page" id="signupPage">
+    <div class="signup-layout">
+      <div class="signup-visual">
+        <div class="overlay"></div>
+
+        <a href="#" class="back-link visual-back" onclick="showPage('landingPage'); return false;">&#8592;</a>
+
+        <div class="signup-visual-content">
+          <span class="auth-brand-label">Create your account</span>
+          <h1>ShelfSnap</h1>
+          <p>
+            Join the platform and get organized access to borrowing, catalog browsing,
+            and account services.
+          </p>
+        </div>
+      </div>
+
+      <div class="signup-panel">
+        <div class="auth-card signup-card">
+          <div class="card-header">
+            <h2>Create Account</h2>
+            <p>Fill in your details to register.</p>
+          </div>
+
+          <form id="signupForm" class="auth-form" onsubmit="checkSignup(event)">
+            <div class="input-group">
+              <label for="signupUserType">User Type</label>
+              <select id="signupUserType" required>
+                <option value="" disabled selected>Select user type</option>
+                <option value="student">Student</option>
+                <option value="admin">Admin</option>
+                <option value="faculty">Faculty</option>
+                <option value="librarian">Librarian</option>
+              </select>
+            </div>
+
+            <div class="name-grid">
+              <div class="input-group">
+                <label for="signupSurname">Surname</label>
+                <input type="text" id="signupSurname" placeholder="Enter surname" required />
+              </div>
+
+              <div class="input-group">
+                <label for="signupFirstName">First Name</label>
+                <input type="text" id="signupFirstName" placeholder="Enter first name" required />
+              </div>
+
+              <div class="input-group full-width">
+                <label for="signupMiddleName">Middle Name</label>
+                <input type="text" id="signupMiddleName" placeholder="Enter middle name" />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="signupEmail">Email</label>
+              <input type="email" id="signupEmail" placeholder="Enter your email" required />
+            </div>
+
+            <div class="input-group">
+              <label for="signupPassword">Password</label>
+              <input type="password" id="signupPassword" placeholder="Create password" required />
+            </div>
+
+            <div class="input-group">
+              <label for="signupRePassword">Confirm Password</label>
+              <input type="password" id="signupRePassword" placeholder="Re-enter password" required />
+            </div>
+
+            <div id="emailError" class="error-message">Email is already taken.</div>
+            <div id="passwordError" class="error-message">Passwords do not match.</div>
+
+            <div class="checkbox-stack">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="termsCheck" />
+                <span>I have read and agree to the Terms of Service</span>
+              </label>
+
+              <label class="checkbox-inline">
+                <input type="checkbox" id="privacyCheck" required />
+                <span>I agree to the Data Privacy Policy</span>
+              </label>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMS MODAL -->
+  <div class="modal-overlay" id="termsModal">
+    <div class="terms-modal">
+      <button class="close-modal" type="button" onclick="closeModal('termsModal')">&times;</button>
+
+      <div class="modal-header">
+        <h3>Terms of Service</h3>
+        <p>Please review the terms before continuing.</p>
+      </div>
+
+      <div class="terms-content">
+        <p><strong>1. User Eligibility</strong></p>
+        <p>
+          ShelfSnap is intended for:
+          <ul>Students</ul>
+          <ul>Faculty</ul>
+          <ul>University Staff</ul>
+          <ul>Verified Alumni (with approved borrowing access)</ul>
+          <ul>Visitors (limited access only)</ul>
+          Users must provide accurate and complete information during registration.
+        </p>
+
+        <p><strong>2. Use of the System</strong></p>
+        <p>
+          By using ShelfSnap, you agree to:
+          <ul>Use the system for academic and library-related purposes only</ul>
+          <ul>Not misuse, hack, or disrupt the platform</ul>
+          <ul>Not use another user’s account</ul>
+        </p>
+
+        <p><strong>3. Account Responsibility</strong></p>
+        <p>
+          <ul>You are responsible for maintaining the confidentiality of your account</ul>
+          <ul>Any activity under your account is your</ul>
+        </p>
+
+        <p><strong>4. Privacy and Data Handling</strong></p>
+        <p>
+          ShelfSnap may collect and process account information needed to provide library services,
+          maintain system security, and improve user experience.
+        </p>
+
+        <p><strong>5. Service Access</strong></p>
+        <p>
+          Access may be limited, suspended, or revoked in cases of policy violations,
+          misuse, or administrative restriction.
+        </p>
+      </div>
+
+      <button class="agree-btn" type="button" onclick="agreeTerms()">Agree and Continue</button>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div class="profile-modal-overlay hidden" id="profileModalOverlay">
+    <div class="profile-modal">
+      <button class="profile-modal-close" id="closeProfileModal" type="button">&times;</button>
+
+      <div class="profile-modal-header">
+        <div>
+          <span class="auth-brand-label" style="color:#64748b;">My Account</span>
+          <h2>Profile Settings</h2>
+          <p class="profile-modal-subtext">
+            Review your personal details and keep your account information updated.
+          </p>
+        </div>
+
+        <div class="profile-mini-stats">
+          <div class="profile-mini-card">
+            <span>Account Type</span>
+            <strong>Student</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-shell">
+        <div class="profile-tabs">
+          <button class="tab-btn active" type="button" data-tab="personal">Personal Info</button>
+          <button class="tab-btn" type="button" data-tab="account">Account Info</button>
+        </div>
+
+        <div class="tab-panel active" id="personalTab">
+          <div class="profile-card">
+            <div class="profile-cover"></div>
+
+            <div class="profile-head">
+              <div class="profile-avatar">
+                <div class="avatar-inner">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+              </div>
+
+              <div class="profile-identity">
+                <h3 id="profileFullName">Dela Cruz, Aicel</h3>
+                <p id="profileEmailText">aicel.dc@example.edu</p>
+                <span class="profile-badge">Active Student Account</span>
+              </div>
+            </div>
+
+            <div class="profile-section">
+              <div class="section-heading">
+                <h3>Basic Information</h3>
+              </div>
+
+              <div class="profile-form-grid">
+                <div class="input-field">
+                  <label for="firstName">First Name</label>
+                  <input type="text" id="firstName" placeholder="Enter first name" />
+                </div>
+
+                <div class="input-field">
+                  <label for="surname">Surname</label>
+                  <input type="text" id="surname" placeholder="Enter surname" />
+                </div>
+
+                <div class="input-field full-width">
+                  <label for="middleName">Middle Name</label>
+                  <input type="text" id="middleName" placeholder="Enter middle name" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="accountTab">
+          <div class="profile-card">
+            <div class="profile-section">
+              <div class="section-heading">
+                <h3>Login Information</h3>
+              </div>
+
+              <div class="profile-form-grid">
+                <div class="input-field full-width">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" placeholder="Enter your email" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-modal-actions">
+          <button class="profile-action-btn secondary" id="cancelProfileBtn" type="button">Cancel</button>
+          <button class="profile-action-btn primary" id="saveProfileBtn" type="button">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="global.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
